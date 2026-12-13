@@ -3,139 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Einweihungsbrunch</title>
+<title>Einweihungs-Brunch</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Samstag, 2. Januar 2027, 11 bis 15 Uhr in Friedrichsfehn. Kommt vorbei, wann es euch passt.">
+<!-- Vorschau beim Teilen: SEITEN_URL zweimal durch die echte Adresse der Seite ersetzen, ohne Schrägstrich am Ende -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Einweihungs-Brunch bei Jackie &amp; Hendrik">
+<meta property="og:description" content="Samstag, 2. Januar 2027, 11 bis 15 Uhr in Friedrichsfehn. Kommt vorbei, wann es euch passt.">
+<meta property="og:url" content="SEITEN_URL/">
+<meta property="og:image" content="SEITEN_URL/vorschau.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=Petit+Formal+Script&display=swap" rel="stylesheet">
 <style>
-/* Plan: kühles Milchglas-Blaugrau als Grund, Tinte als Text, Eigelb als einziger lauter Ton.
-   Linksbündig, eine Spalte Text neben der Tafel von oben; Fakten als Fahrplan-Zeilen; Anmeldung als gelber Block. Nur helles Thema, bewusst. */
-:root{--ground:#E6ECEE;--paper:#F7F9F9;--ink:#15303A;--muted:#557079;--yolk:#F4B81C;--line:#B9C7CC;--coffee:#6B4630;
-  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+/* Plan: Palette vom Klangatelier. Creme als Grund, Dunkelbraun als Schrift, Gold nur für Linien und kleine Akzente.
+   Eine Schrift (Jost): leichte Versalien mit Laufweite für Überschriften, normal für Text.
+   Alles auf einem Bildschirm: eine zentrierte Spalte, deren Größen mit der Fensterhöhe mitgehen. Nur helles Thema, bewusst. */
+:root{--cream:#FAF6F0;--cream-2:#F3ECE1;--dark:#211D18;--text:#3B342B;--soft:#6F6559;--gold:#B98E4C;--gold-light:#DFC08A;--line:#E4D9CA;
+  --font:"Jost","Segoe UI",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-h1,h2{font-family:var(--display);font-weight:800;text-wrap:balance;margin:0;letter-spacing:-0.02em}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+html{-webkit-text-size-adjust:100%;min-height:100%;background:#F3ECE1 linear-gradient(180deg,#FAF6F0 0%,#F3ECE1 100%)}
+body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(52% 46% at 14% 6%,rgba(223,192,138,.46),transparent 70%),radial-gradient(44% 48% at 92% 44%,rgba(185,142,76,.17),transparent 72%);animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(5%,4%,0) scale(1.08)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(10px,2vh,30px) 22px;overflow-x:hidden;
+  color:var(--text);font-family:var(--font);font-weight:400;font-size:17px;line-height:1.5;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.draft{background:var(--ink);color:var(--paper);font-size:13.5px;padding:8px 0}
-.draft b{color:var(--yolk);font-weight:600}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:56px 0 40px}
-.kicker{font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
-h1{font-size:clamp(46px,9vw,104px);line-height:.92}
-h1 span{display:inline-block;background:var(--yolk);padding:0 .12em .04em;margin-left:-.12em;border-radius:.08em}
-.lead{max-width:34em;margin:26px 0 0;font-size:19px}
-.table-art{width:100%;max-width:420px;height:auto;justify-self:end;display:block}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding:36px 0 28px}.table-art{justify-self:start;max-width:300px;order:-1}}
+.page{width:100%;max-width:740px;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.7vh,24px)}
+@media (min-width:700px){.page{gap:clamp(8px,2.5vh,28px)}}
+.house{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-linejoin:round}
+.house{display:block;width:clamp(100px,min(38vw,21vh),300px);height:auto;stroke-width:1}
+.house path{pointer-events:none;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.4s cubic-bezier(.5,0,.2,1) both}
+.house path:nth-of-type(n+3){animation-delay:.5s}
+.house path:nth-of-type(n+5){animation-delay:.9s}
+.house .win{fill:var(--gold-light);fill-opacity:0;stroke:none;cursor:pointer;transition:fill-opacity .45s ease}
+.house .win.on{fill-opacity:.8}
+.house .win.first{animation:glow 1.8s ease 2.2s both}
+@keyframes glow{from{opacity:0}}
+h1,h2{margin:0;font-weight:300;text-transform:uppercase;color:var(--dark)}
+h1{font-size:clamp(25px,min(8.2vw,7.4vh),62px);line-height:1.06;letter-spacing:.12em;padding-left:.12em}
+h1 span{display:block;white-space:nowrap}
+h1 .gold{font-style:italic;color:var(--gold)}
+.rule{width:56px;height:1px;background:var(--gold);border:0;margin:0}
+.lead{font-size:clamp(14.5px,min(4.1vw,2.45vh),20px);font-weight:300;line-height:1.45;max-width:32em;margin:0}
+.sign{margin:clamp(4px,1.4vh,16px) 0;font-family:"Petit Formal Script","Snell Roundhand","Segoe Script",cursive;font-size:clamp(18px,min(5.4vw,3.2vh),27px);line-height:1.3;color:var(--gold)}
+.when{margin:0;font-size:clamp(12px,1.9vh,14.5px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--dark);font-variant-numeric:tabular-nums;line-height:1.55}
+.when b{font-weight:500;white-space:nowrap}
+.when span{color:var(--gold);padding:0 .7em}
+@media (max-width:620px){.when b{display:block}.when span{display:none}}
 </style>
-<div class="draft"><div class="wrap"><b>Entwurf.</b> Datum, Uhrzeit und Adresse sind Platzhalter.</div></div>
-<header class="wrap hero">
-  <div>
-    <p class="kicker">Einweihung · Jackie &amp; Hendrik</p>
-    <h1>Brunch im <span>neuen Haus</span></h1>
-    <p class="lead">Die Kartons sind fast alle ausgepackt, der Tisch steht. Wir möchten euch das Haus zeigen und laden zum Brunch ein. Kommt vorbei, bringt Hunger mit und bleibt, solange ihr mögt.</p>
-  </div>
-  <svg class="table-art" viewBox="0 0 400 400" role="img" aria-label="Gedeckter Frühstückstisch von oben: Teller mit Spiegelei, Kaffeetasse, Saftglas und Orangenscheiben">
-    <circle cx="200" cy="200" r="192" fill="#F7F9F9"/>
-    <circle cx="200" cy="200" r="192" fill="none" stroke="#B9C7CC" stroke-width="2"/>
-    <rect x="52" y="150" width="74" height="112" rx="4" fill="#15303A" transform="rotate(-8 89 206)"/>
-    <line x1="78" y1="166" x2="92" y2="250" stroke="#F7F9F9" stroke-width="4" stroke-linecap="round"/>
-    <line x1="98" y1="163" x2="112" y2="247" stroke="#F7F9F9" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="215" cy="215" r="96" fill="#E6ECEE"/>
-    <circle cx="215" cy="215" r="96" fill="none" stroke="#15303A" stroke-width="3"/>
-    <circle cx="215" cy="215" r="70" fill="none" stroke="#B9C7CC" stroke-width="2"/>
-    <ellipse cx="208" cy="218" rx="52" ry="46" fill="#FFFFFF" transform="rotate(-18 208 218)"/>
-    <circle cx="236" cy="196" r="20" fill="#FFFFFF"/>
-    <circle cx="214" cy="214" r="22" fill="#F4B81C"/>
-    <circle cx="207" cy="207" r="5" fill="#FBDD8A"/>
-    <path d="M318 96 a22 22 0 1 1 20 34" fill="none" stroke="#15303A" stroke-width="9" stroke-linecap="round"/>
-    <circle cx="296" cy="112" r="40" fill="#FFFFFF" stroke="#15303A" stroke-width="3"/>
-    <circle cx="296" cy="112" r="30" fill="#6B4630"/>
-    <circle cx="287" cy="104" r="6" fill="#8A6147"/>
-    <circle cx="118" cy="92" r="30" fill="#FFFFFF" stroke="#15303A" stroke-width="3"/>
-    <circle cx="118" cy="92" r="22" fill="#F4B81C"/>
-    <circle cx="304" cy="306" r="26" fill="#F4B81C" stroke="#15303A" stroke-width="3"/>
-    <circle cx="304" cy="306" r="15" fill="none" stroke="#FBDD8A" stroke-width="3"/>
-    <circle cx="262" cy="336" r="20" fill="#F4B81C" stroke="#15303A" stroke-width="3"/>
-    <circle cx="262" cy="336" r="11" fill="none" stroke="#FBDD8A" stroke-width="3"/>
-    <circle cx="128" cy="322" r="9" fill="#15303A"/>
-    <circle cx="152" cy="336" r="9" fill="#15303A"/>
-    <circle cx="134" cy="346" r="9" fill="#15303A"/>
+<main class="page">
+  <svg class="house" viewBox="0 0 200 142" role="img" id="house" aria-label="Strichzeichnung unseres Hauses, in einem Fenster brennt Licht">
+    <rect class="win" x="68.5" y="66" width="15" height="27"/>
+    <rect class="win on first" x="116.5" y="66" width="15" height="27"/>
+    <rect class="win" x="52" y="101" width="31.5" height="31"/>
+    <rect class="win" x="116.5" y="101" width="31.5" height="31"/>
+    <path pathLength="1" d="M4 132H196"/>
+    <path pathLength="1" d="M32 132V60.7M168 60.7V132"/>
+    <path pathLength="1" d="M20 69.5 100 10l80 59.5"/>
+    <path pathLength="1" d="M97 12.2V7h6v5.2"/>
+    <path pathLength="1" d="M68.5 66h15v27h-15ZM116.5 66h15v27h-15Z"/>
+    <path pathLength="1" d="M52 132v-31h31.5v31M67.75 101v31M116.5 132v-31H148v31M132.25 101v31"/>
   </svg>
-</header>
+  <h1 class="in" aria-label="Einweihungs-Brunch"><span aria-hidden="true">Einweihungs-</span><span class="gold" aria-hidden="true">Brunch</span></h1>
+  <hr class="rule in" style="animation-delay:.15s">
+  <p class="lead in" style="animation-delay:.25s">Das Jahr 2027 beginnt für uns im neuen Zuhause in Friedrichsfehn. Zu diesem Start laden wir euch herzlich ein. Kommt vorbei, wann es euch passt, für Essen und Trinken ist gesorgt.</p>
+  <p class="sign in" style="animation-delay:.35s">Jackie &amp; Hendrik</p>
+  <p class="when in" style="animation-delay:.45s"><b>Samstag, 2. Januar 2027</b><span aria-hidden="true">·</span><b>11 bis 15 Uhr</b></p>
 
 <style>
-.facts{border-top:3px solid var(--ink);margin:0;padding:0}
-.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.facts dt{font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,27px);line-height:1.25;font-variant-numeric:tabular-nums}
-.facts small{display:block;font-family:var(--body);font-size:16px;color:var(--muted);font-weight:400;margin-top:4px}
-@media (max-width:520px){.facts div{grid-template-columns:1fr;gap:2px}}
-</style>
-<main class="wrap">
-  <dl class="facts">
-    <div><dt>Wann</dt><dd>Sonntag, 17. Januar 2027, ab 10:30 Uhr<small>Offenes Ende, wer später kommt, bekommt trotzdem Kaffee.</small></dd></div>
-    <div><dt>Wo</dt><dd>Bei uns zu Hause<small>Straße und Hausnummer folgen.</small></dd></div>
-    <div><dt>Was</dt><dd>Brötchen, Rührei, Kuchen, Kaffee und eine Runde durchs Haus<small>Ihr müsst nichts mitbringen.</small></dd></div>
-    <div><dt>Wer</dt><dd>Jackie und Hendrik laden ein</dd></div>
-  </dl>
-
-<style>
-.rsvp{background:var(--yolk);border-radius:6px;padding:32px;margin:48px 0 24px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
-.rsvp h2{font-size:clamp(30px,5vw,46px);line-height:1}
-.rsvp p{margin:12px 0 0;max-width:24em}
-form{display:grid;gap:16px;align-content:start}
-label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
-input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:12px 14px;width:100%}
-.count{display:flex;gap:8px;max-width:220px}
-.count input{text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.rsvp{width:100%;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:3px;padding:clamp(12px,2.2vh,24px) clamp(14px,3vw,26px);box-shadow:0 24px 60px -34px rgba(33,29,24,.28)}
+form{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"name name" "count send" "foot foot";gap:10px;align-items:end;text-align:left}
+form[hidden]{display:none}
+.f-name{grid-area:name}.f-count{grid-area:count}.f-send{grid-area:send}.foot{grid-area:foot}
+@media (min-width:700px){form{grid-template-columns:1fr auto auto;grid-template-areas:"name count send" "foot foot foot";gap:12px}.f-send{min-width:200px}}
+label{display:block;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:5px}
+input[type=text],input[type=number]{font:inherit;color:var(--dark);background:var(--cream);border:1px solid var(--line);border-radius:2px;height:46px;padding:0 14px;width:100%;transition:border-color .15s}
+input[type=text]:hover,input[type=number]:hover{border-color:var(--gold-light)}
+.count{display:flex;gap:6px}
+.count input{width:46px;padding:0;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
 .count input::-webkit-outer-spin-button,.count input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.count button{font:inherit;font-weight:600;font-size:22px;line-height:1;width:50px;flex:none;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
-.count button:hover{background:var(--ink);color:var(--yolk)}
-.send{font:inherit;font-weight:600;font-size:18px;background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:14px 22px;cursor:pointer;justify-self:start}
-.send:hover{background:#0c1f26}
-.send[disabled]{opacity:.55;cursor:default}
-.msg{margin:0;font-weight:500;min-height:1.55em}
-.msg.err{background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:4px}
-@media (max-width:760px){.rsvp{grid-template-columns:1fr;padding:24px 20px}}
+.count button{font:inherit;font-size:21px;font-weight:300;line-height:1;width:42px;height:46px;flex:none;border:1px solid var(--line);border-radius:2px;background:var(--cream);color:var(--dark);cursor:pointer;transition:border-color .15s}
+.count button:hover{border-color:var(--gold)}
+.send{font:inherit;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:var(--dark);color:var(--cream);border:0;border-radius:2px;height:46px;padding:0 14px;width:100%;cursor:pointer;transition:background .15s;white-space:nowrap}
+.send:hover{background:var(--gold)}
+.send[disabled]{opacity:.38;cursor:not-allowed}
+.send[disabled]:hover{background:var(--dark)}
+.note{margin:0;text-align:center;font-size:14px;color:var(--soft)}
+.msg{margin:4px 0 0;text-align:center;font-size:15.5px;color:var(--dark)}
+.msg:empty{display:none}
+.msg.err{color:#8C2F1B}
+.done{padding:clamp(14px,3vh,30px) 0}
+.done[hidden]{display:none}
+.done p{margin:0;font-weight:300;font-size:clamp(18px,2.7vh,22px);line-height:1.4;color:var(--dark)}
+.done p:focus{outline:0}
 </style>
-  <section class="rsvp" aria-labelledby="rsvp-h">
-    <div>
-      <h2 id="rsvp-h">Seid ihr dabei?</h2>
-      <p>Tragt euch kurz ein, damit wir wissen, wie viele Brötchen wir holen. Falls sich danach etwas ändert, sagt uns kurz direkt Bescheid.</p>
-    </div>
+  <section class="rsvp in" style="animation-delay:.55s" aria-label="Anmeldung">
     <form id="rsvp-form" novalidate>
-      <div>
+      <div class="f-name">
         <label for="guest-name">Name</label>
         <input type="text" id="guest-name" name="name" autocomplete="name" maxlength="80" required>
       </div>
-      <div>
-        <label for="guest-count">Personen, euch mitgezählt</label>
+      <div class="f-count">
+        <label for="guest-count">Personen</label>
         <div class="count">
           <button type="button" id="count-minus" aria-label="Eine Person weniger">−</button>
-          <input type="number" id="guest-count" name="persons" min="1" max="12" value="2" inputmode="numeric" required>
+          <input type="number" id="guest-count" name="persons" min="1" max="3" value="2" inputmode="numeric" required>
           <button type="button" id="count-plus" aria-label="Eine Person mehr">+</button>
         </div>
       </div>
       <div hidden><label for="website">Bitte leer lassen</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="send" type="submit" id="send-btn">Anmelden</button>
-      <p class="msg" id="rsvp-msg" role="status" aria-live="polite"></p>
+      <button class="send f-send" type="submit" id="send-btn" disabled>Ich bin dabei!</button>
+      <div class="foot">
+        <p class="note">Die Adresse bekommt ihr nach der Anmeldung.</p>
+        <p class="msg" id="rsvp-msg" role="status" aria-live="polite"></p>
+      </div>
     </form>
+    <div class="done" id="done" hidden>
+      <p id="done-h" tabindex="-1"><span style="display:inline-block">Schön, dass ihr kommt.</span> <span style="display:inline-block">Wir freuen uns auf Euch!</span></p>
+    </div>
   </section>
 
-<style>
-footer{padding:16px 0 56px;color:var(--muted);font-size:15px}
-</style>
-  <footer>Fragen oder kurzfristige Absage? Schreibt uns einfach direkt.</footer>
 </main>
 
 <script>
+// Licht im Haus: Das Fenster unter dem Mauszeiger leuchtet, das voreingestellte geht so lange aus.
+// Auf dem Handy schaltet ein Tipp das Licht in das angetippte Fenster um.
+(function () {
+  var house = document.getElementById('house');
+  var wins = Array.prototype.slice.call(house.querySelectorAll('.win'));
+  var home = house.querySelector('.win.first');
+  function light(w) { wins.forEach(function (x) { x.classList.toggle('on', x === w); }); }
+  wins.forEach(function (w) {
+    w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') light(w); });
+    w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') light(home); });
+    w.addEventListener('click', function () { home = w; light(w); });
+  });
+})();
+
 // HIER die Web-App-URL aus Google Apps Script eintragen (endet auf /exec):
 var SHEET_URL = "https://script.google.com/macros/s/AKfycbwFJ0HZFmnG8gZVfyV5HnH0fB1guvgi24EXD45oWUh42fAKWA_NiuKJHhBasuFEYvO7UA/exec";
 
@@ -146,25 +162,23 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbwFJ0HZFmnG8gZVfyV5HnH0
   var trapEl = document.getElementById('website');
   var btn = document.getElementById('send-btn');
   var msg = document.getElementById('rsvp-msg');
-  var KEY = 'brunch-anmeldung';
   var FAIL = 'Das Speichern hat nicht geklappt. Versucht es bitte noch einmal oder sagt uns kurz direkt Bescheid.';
 
   function say(text, isErr) { msg.textContent = text; msg.className = 'msg' + (isErr ? ' err' : ''); }
-  function clampCount(n) { n = parseInt(n, 10); if (isNaN(n)) n = 1; return Math.max(1, Math.min(12, n)); }
-  function pers(n) { return n === 1 ? '1 Person' : n + ' Personen'; }
+  function clampCount(n) { n = parseInt(n, 10); if (isNaN(n)) n = 1; return Math.max(1, Math.min(3, n)); }
+
+  function syncBtn() { btn.disabled = !nameEl.value.trim(); }
+  nameEl.addEventListener('input', syncBtn);
+  syncBtn();
 
   document.getElementById('count-minus').addEventListener('click', function () { countEl.value = clampCount(clampCount(countEl.value) - 1); });
   document.getElementById('count-plus').addEventListener('click', function () { countEl.value = clampCount(clampCount(countEl.value) + 1); });
 
-  // Wer sich auf diesem Gerät schon angemeldet hat, sieht das beim nächsten Besuch.
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && saved.name) {
-      nameEl.value = saved.name; countEl.value = clampCount(saved.persons);
-      say('Ihr seid schon mit ' + pers(clampCount(saved.persons)) + ' angemeldet.');
-    }
-  } catch (e) {}
-
+  var done = document.getElementById('done');
+  function showDone(focus) {
+    form.hidden = true; done.hidden = false;
+    if (focus) document.getElementById('done-h').focus();
+  }
   form.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     var name = nameEl.value.trim();
@@ -178,12 +192,12 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbwFJ0HZFmnG8gZVfyV5HnH0
       var res = await fetch(SHEET_URL, { method: 'POST', body: body });
       var data = await res.json();
       if (!data || !data.ok) throw new Error('abgelehnt');
-      try { localStorage.setItem(KEY, JSON.stringify({ name: name, persons: persons })); } catch (e) {}
-      say('Danke, ' + name + '. Ihr seid mit ' + pers(persons) + ' angemeldet.');
+      say('');
+      showDone(true);
     } catch (e) {
       say(FAIL, true);
     } finally {
-      btn.disabled = false;
+      syncBtn();
     }
   });
 })();
